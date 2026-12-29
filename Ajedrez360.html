@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Ajedrez 360">
 <meta name="theme-color" content="#0c1728">
-<title>Ajedrez 360 · Relojes y niveles</title>
+<title>Ajedrez 360 · Modo mesa v2.2</title>
 <style>
 * { -webkit-box-sizing:border-box; box-sizing:border-box; }
 html, body {margin:0;background:#0c1728;color:#f2f6ff;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%;}
@@ -82,38 +82,87 @@ button {font-family:inherit;cursor:pointer;-webkit-appearance:none;border:0;-web
 @media(min-width:721px) and (max-height:800px) {#shell{padding-top:9px;}#head{padding-bottom:8px;margin-bottom:9px;}#mode{margin-bottom:9px;} .clockstrip{padding:5px 12px;min-height:50px;margin-bottom:5px;} .clockstrip .player{padding-top:3px;} .clockstrip .readout{font-size:28px;} .capturebox{margin:5px auto 6px;padding:3px 9px;} .capture-row{min-height:24px;line-height:24px;} .captured{font-size:21px;} #board{max-width:465px;} }
 
 @media(max-width:720px) {#boardcol,#sidecol {float:none;width:100%;}#boardcol {max-width:600px;margin:0 auto 16px;}#shell {padding:10px 10px 25px;}#sidecol{max-width:600px;margin:0 auto;}#brand{font-size:23px;}#ios{font-size:10px;}#moves{max-height:120px;} }
+
+/* v2.2: tablero principal, caras opuestas y ajustes ocultos al comenzar. */
+#game-alert-bottom {display:none;position:fixed;z-index:15;left:12px;right:12px;bottom:14px;max-width:520px;margin:0 auto;
+ background:#342c19;border:2px solid #e9bb54;box-shadow:0 8px 28px rgba(0,0,0,.75);
+ border-radius:12px;padding:9px 13px;text-align:center;color:#fff8db;pointer-events:none;}
+#game-alert-bottom.mate {background:#431e2c;border-color:#ff8d97;color:#fff;}
+#game-alert-bottom.flag {background:#36283f;border-color:#bf9fea;color:#fff;}
+#game-alert-bottom-title {display:block;font-size:21px;font-weight:bold;}
+#game-alert-bottom-text {display:block;font-size:13px;line-height:1.3;}
+body.two-players #clock-black,body.two-players #black-captures-box { -webkit-transform:rotate(180deg); transform:rotate(180deg); }
+body.two-players #game-alert { -webkit-transform:rotate(180deg); transform:rotate(180deg); }
+#black-captures-box { margin:3px auto 6px; }
+#white-captures-box { margin:6px auto 3px; }
+/* Desde que se inicia el reloj o se ejecuta una jugada, prima el tablero. */
+body.playing #head,body.playing #mode,body.playing #game-settings,body.playing #game-help,body.playing #footer {display:none;}
+body.playing #shell {max-width:1200px;padding:5px 8px 12px;}
+body.playing #boardcol {max-width:none;width:73%;}
+body.playing #sidecol {width:25%;}
+body.playing #board {max-width:560px; max-width:calc(100vh - 205px); border-width:3px;}
+body.playing .clockstrip,body.playing .capturebox {max-width:560px; max-width:calc(100vh - 205px);}
+body.playing .clockstrip {min-height:43px;margin:2px auto;padding:3px 10px;border-radius:8px;}
+body.playing .clockstrip .player {font-size:12px;padding-top:2px;}
+body.playing .clockstrip .player small {font-size:10px;margin-top:1px;}
+body.playing .clockstrip .readout {font-size:27px;}
+body.playing .clockstrip .moveclock {font-size:10px;}
+body.playing .capturebox {padding:1px 8px;margin:3px auto;border-radius:7px;min-height:24px;}
+body.playing .capture-row {min-height:21px;line-height:21px;white-space:nowrap;overflow:hidden;}
+body.playing .capture-label {font-size:11px;min-width:116px;}
+body.playing .captured-unit {font-size:20px;margin-right:2px;}
+body.playing #game-status-card,body.playing #game-actions,body.playing #game-moves {padding:10px;margin-bottom:9px;}
+body.playing #game-status-card h2,body.playing #game-moves h2 {font-size:14px;margin-bottom:5px;}
+body.playing #status {font-size:16px;}
+body.playing #detail {font-size:11px;}
+body.playing #game-actions .action {display:block;width:100%;margin:0 0 6px;padding:8px 10px;font-size:13px;min-height:39px;}
+body.playing #moves {max-height:120px;font-size:13px;}
+body.playing #game-alert,body.two-players #game-alert {max-width:510px;top:7px;padding:8px 12px;}
+body.playing #game-alert-title {font-size:21px;}
+body.playing #game-alert-text {font-size:13px;margin-top:2px;}
+@media (max-width:720px) {
+ body.playing #boardcol,body.playing #sidecol {float:none;width:100%;max-width:600px;margin:0 auto 8px;}
+ body.playing #board,body.playing .clockstrip,body.playing .capturebox {max-width:calc(100vw - 20px);}
+ body.playing #game-actions .action {display:inline-block;width:auto;margin:3px;}
+ body.playing #sidecol {margin-top:8px;}
+}
+@media (min-width:721px) and (max-height:620px) {
+ body.playing #board,body.playing .clockstrip,body.playing .capturebox {max-width:calc(100vh - 145px);}
+ body.playing #game-moves {display:none;}
+}
 </style>
 </head>
 <body>
 <div id="game-alert" role="status" aria-live="assertive"><strong id="game-alert-title"></strong><span id="game-alert-text"></span></div>
+<div id="game-alert-bottom" role="status" aria-live="off"><strong id="game-alert-bottom-title"></strong><span id="game-alert-bottom-text"></span></div>
 <div id="shell">
 <div id="head"><div id="brand">♟ Ajedrez 360 <span>Tiempo, capturas y dificultad · Safari iOS 9</span></div><span id="ios">Sin iniciar sesión</span></div>
 <div id="mode"><button type="button" class="tab selected" id="vs-cpu">Contra computadora</button><button type="button" class="tab" id="vs-human">Dos personas</button></div>
 <div id="layout">
   <div id="boardcol">
     <div id="clock-black" class="clockstrip"><div class="player">♟ Negras<small id="black-name">Computadora</small></div><div class="readout" id="black-time">10:00</div><div class="moveclock" id="black-move-time"></div></div>
+    <div id="black-captures-box" class="capturebox"><div class="capture-row"><span class="capture-label">Capturas de negras</span><span id="taken-black" class="captured">—</span></div></div>
     <div id="board" aria-label="Tablero de ajedrez"></div>
+    <div id="white-captures-box" class="capturebox"><div class="capture-row"><span class="capture-label">Capturas de blancas</span><span id="taken-white" class="captured">—</span></div></div>
     <div id="clock-white" class="clockstrip"><div class="player">♙ Blancas<small>Tú</small></div><div class="readout" id="white-time">10:00</div><div class="moveclock" id="white-move-time"></div></div>
-    <div class="capturebox"><div class="capture-row"><span class="capture-label">Capturadas por blancas</span><span id="taken-white" class="captured">—</span></div><div class="capture-row"><span class="capture-label">Capturadas por negras</span><span id="taken-black" class="captured">—</span></div></div>
   </div>
   <div id="sidecol">
-    <div class="card"><h2>Partida</h2><div id="status" aria-live="polite">Blancas juegan</div><div class="small" id="detail">Toca una pieza y después una casilla iluminada.</div></div>
-    <div class="card"><h2>Reloj y nivel</h2>
+    <div class="card" id="game-status-card"><h2>Partida</h2><div id="status" aria-live="polite">Blancas juegan</div><div class="small" id="detail">Toca una pieza y después una casilla iluminada.</div></div>
+    <div class="card" id="game-settings"><h2>Reloj y nivel</h2>
       <div class="control-line"><label for="time-preset">Tiempo para cada jugador</label><select id="time-preset">
         <option value="0:0">Sin límite</option><option value="1:0">1 min · Bullet</option><option value="3:2">3 min + 2 s · Blitz</option><option value="5:0">5 min · Blitz</option><option value="10:0" selected>10 min · Rápida</option><option value="10:5">10 min + 5 s</option><option value="15:10">15 min + 10 s</option><option value="30:0">30 min · Clásica</option>
       </select></div>
       <div class="control-line"><label for="move-limit">Límite por jugada (opcional)</label><select id="move-limit"><option value="0">Sin límite por jugada</option><option value="15">15 segundos</option><option value="30">30 segundos</option><option value="60">1 minuto</option><option value="120">2 minutos</option></select></div>
       <div class="control-line"><label for="difficulty">Dificultad contra computadora</label><select id="difficulty"><option value="random">Principiante</option><option value="easy" selected>Fácil</option><option value="medium">Intermedio</option><option value="hard">Difícil</option></select></div>
       <p class="settings-note">Cambiar el tiempo inicia una partida nueva. El nivel de la computadora puede cambiar durante la partida.</p>
-      <button type="button" id="pause-clock" class="action primary">▶ Iniciar relojes</button>
       <div id="time-state">Los relojes empiezan al pulsar Iniciar o al hacer tu primer movimiento.</div>
     </div>
-    <div class="card"><button type="button" id="undo" class="action">↶ Deshacer</button><button type="button" id="restart" class="action primary">Nueva partida</button><button type="button" id="flip" class="action">⇅ Girar tablero</button><button type="button" id="claim" class="action" style="display:none">Reclamar tablas</button></div>
-    <div class="card"><h2>Movimientos</h2><div id="moves">Todavía no hay movimientos.</div></div>
-    <div class="card"><h2>Cómo jugar</h2><div id="help" class="small">En modo computadora juegas con blancas. Hay cuatro niveles orientativos; ninguno equivale al Elo de Chess.com. Puedes elegir reloj por jugador, incremento y límite por jugada. El reloj se pausa cuando sales de la página. Admite enroque, captura al paso, promoción, jaque y jaque mate. Se conserva la partida localmente cuando es posible.</div></div>
+    <div class="card" id="game-actions"><button type="button" id="pause-clock" class="action primary">▶ Iniciar relojes</button><button type="button" id="undo" class="action">↶ Deshacer</button><button type="button" id="restart" class="action primary">Nueva partida</button><button type="button" id="flip" class="action">⇅ Girar tablero</button><button type="button" id="claim" class="action" style="display:none">Reclamar tablas</button></div>
+    <div class="card" id="game-moves"><h2>Movimientos</h2><div id="moves">Todavía no hay movimientos.</div></div>
+    <div class="card" id="game-help"><h2>Cómo jugar</h2><div id="help" class="small">En modo computadora juegas con blancas. En modo dos personas, los relojes, las capturas y los avisos de arriba están invertidos para el rival. Al iniciar la partida se ocultan los ajustes para ampliar el tablero. Hay cuatro niveles orientativos; ninguno equivale al Elo de Chess.com. Puedes elegir reloj por jugador, incremento y límite por jugada. El reloj se pausa cuando sales de la página. Admite enroque, captura al paso, promoción, jaque y jaque mate. Se conserva la partida localmente cuando es posible.</div></div>
   </div>
 </div>
-<div id="footer">Ajedrez 360 v2.1 · Blancas rellenas y avisos de jaque · Independiente de Mi iPad 360 · Sin conexión con Chess.com</div>
+<div id="footer">Ajedrez 360 v2.2 · Modo mesa para dos jugadores · Independiente de Mi iPad 360 · Sin conexión con Chess.com</div>
 </div>
 <div id="promotion"><div id="promo-inner"><div id="poptitle">Elige una pieza para promocionar</div><div id="promo-buttons"></div><button type="button" id="cancel-promo" class="action">Cancelar</button></div></div>
 <script>
@@ -212,6 +261,7 @@ var alertTimer=null;
 function hideNotice(){
  if(alertTimer){clearTimeout(alertTimer);alertTimer=null;}
  var box=el('game-alert');box.style.display='none';box.className='';
+ var lower=el('game-alert-bottom');lower.style.display='none';lower.className='';
 }
 function showNotice(title,detail,kind,ms){
  hideNotice();
@@ -219,6 +269,10 @@ function showNotice(title,detail,kind,ms){
  el('game-alert-title').textContent=title;
  el('game-alert-text').textContent=detail;
  box.style.display='block';
+ var lower=el('game-alert-bottom');lower.className=kind||'';
+ el('game-alert-bottom-title').textContent=title;
+ el('game-alert-bottom-text').textContent=detail;
+ lower.style.display=mode==='human'?'block':'none';
  if(ms>0)alertTimer=setTimeout(hideNotice,ms);
 }
 function alertForPosition(){
@@ -319,6 +373,9 @@ function captures(){
  drawTaken('taken-white',white);drawTaken('taken-black',black);
 }
 function repaint(){
+ // Reorganizar el tablero antes de medirlo; los cuadrados deben adaptarse al modo mesa.
+ var inPlay=history.length>1||clock.started;
+ document.body.className=(inPlay?'playing ':'')+(mode==='human'?'two-players':'solo-player');
  var s=current(),moves=legal(s),st=status(history),board=el('board'),width=board.clientWidth-8||480,size=Math.floor(width/8),r,c,i,cell,p,span,dot,selectedMoves=[],j,lastMove=last;
  if(size<27)size=27;
  if(chosen>=0)for(j=0;j<moves.length;j++)if(moves[j][0]===chosen)selectedMoves.push(moves[j][1]);
